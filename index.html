@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blackbox Checkpoint Viewer</title>
+</head>
+<body>
+  <h1>Checkpoint Viewer</h1>
+  <pre id="jsonDisplay"></pre>
+
+  <script>
+    fetch('/checkpoint-task.json')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('jsonDisplay').textContent = JSON.stringify(data, null, 2);
+      })
+      .catch(err => console.error(err));
+  </script>
+</body>
+</html>
